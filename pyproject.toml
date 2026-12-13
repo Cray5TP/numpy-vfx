@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "numpy-vfx"
+version = "0.1.0"
+description = "Video-effect building blocks on plain numpy/OpenCV frames: transitions, easing, kinetic type, color grading, anime-style compositing, 2D relighting, face pixelation."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Cray5TP" }]
+keywords = ["video", "vfx", "transitions", "easing", "numpy", "opencv", "color-grading", "kinetic-typography"]
+dependencies = ["numpy", "opencv-python", "pillow>=10.1"]
+
+[project.optional-dependencies]
+faces = []          # no extra packages: download the YuNet .onnx model yourself (see README)
+gl = ["moderngl"]
+test = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/npvfx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
