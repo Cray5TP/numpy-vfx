@@ -1,22 +1,35 @@
-# numpy-vfx
+<p align="center"><img src="assets/hero.png" alt="10 video transitions, every one under 60 ms per 1080p frame, measured" width="100%"></p>
 
-Video-effect building blocks that work on plain numpy / OpenCV frames. No engine, no GUI, no GPU needed
-(an optional GLSL runner is included). Import name: `npvfx`.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/python-3.9%2B-338ced?style=flat-square" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/tests-71_passing-00a888?style=flat-square" alt="71 tests passing">
+  <img src="https://img.shields.io/badge/10_transitions-%3C60_ms_%2F_1080p_frame-e76624?style=flat-square" alt="under 60 ms per 1080p frame">
+</p>
 
-![demo](docs/demo.gif)
+<h1 align="center">⚡ 10 video transitions,<br>every one under 60 ms per 1080p frame.</h1>
 
-(`python examples/demo.py` regenerates this GIF from two generated gradient frames.)
+<h3 align="center">Transitions, easing, kinetic type and color grading on plain numpy / OpenCV frames. No engine, no GPU.<br>Measured at 1920x1080, median of 30 calls per effect, on a Ryzen 9 7950X3D.</h3>
 
-## Install
+<br>
 
-```bash
-pip install numpy-vfx            # numpy, opencv-python, pillow
-pip install "numpy-vfx[gl]"      # + moderngl for the GLSL transition runner
-```
+<table align="center"><tr>
+<td align="center" width="33%"><h2>⚡ 10 ms</h2><b>median transition, per 1080p frame</b><br><sub>slowest: <code>zoom_through</code> 58.5 ms</sub></td>
+<td align="center" width="33%"><h2>🏁 6 of 10</h2><b>fit a 60 fps budget (16.7 ms)</b><br><sub>the other 4 are 18–59 ms, 17+ fps</sub></td>
+<td align="center" width="33%"><h2>🎨 0.5–0.6 s</h2><b>per frame for a full color grade</b><br><sub>the slow part: 3 looks measured</sub></td>
+</tr></table>
 
-From a checkout: `pip install -e .` (or run with `PYTHONPATH=src`).
+<p align="center"><a href="#-install">🚀 Install</a> · <a href="#-results">📊 Results</a> · <a href="#%EF%B8%8F-how-it-works">⚙️ How it works</a> · <a href="#-measure-your-own">🔬 Measure yours</a> · <a href="README.ko.md">🇰🇷 한국어</a></p>
 
-## Modules
+<p align="center"><img src="assets/results.png" alt="ms per frame of 20 effects at 1920x1080, log scale" width="100%"></p>
+
+<p align="center"><img src="assets/demo.gif" alt="All 10 transitions running at once between two generated frames" width="100%"></p>
+
+<p align="center"><sub>All 10 transitions on two frames drawn in code. Regenerate with <code>python examples/demo.py</code>.</sub></p>
+
+## 🤔 Why
+
+Most video-effect code lives inside an editor or a shader pipeline. These are plain functions: give them two numpy frames and a progress `p`, get a frame back. They work in a script, a notebook or a render loop, and the cost per frame is small enough to read off a table.
 
 | Module | What it does |
 |---|---|
@@ -29,6 +42,17 @@ From a checkout: `pip install -e .` (or run with `PYTHONPATH=src`).
 | `npvfx.relight` | 2D relighting from a depth map: normals, cast shadows (height-map ray marching), ambient occlusion, fog, depth of field, multi-plane layer split. |
 | `npvfx.face_blur` | Face pixelation for photos and video with OpenCV's YuNet detector (you supply the model file). |
 | `npvfx.gl_transitions` | Offscreen GLSL transition runner (moderngl) with three original shaders; can load gl-transitions files from a folder. |
+
+## 🚀 Install
+
+<p align="center"><img src="assets/terminal.gif" alt="python analysis/bench.py and pytest with real output" width="88%"></p>
+
+```bash
+pip install numpy-vfx            # numpy, opencv-python, pillow
+pip install "numpy-vfx[gl]"      # + moderngl for the GLSL transition runner
+```
+
+From a checkout: `pip install -e .` (or run with `PYTHONPATH=src`).
 
 ## Quick start
 
@@ -101,6 +125,48 @@ pytest
 The GL tests are skipped when `moderngl` or an OpenGL context is missing; the YuNet test runs only if
 `NPVFX_YUNET_MODEL` points to the model file.
 
-## License
+
+## 📊 Results
+
+Every effect run on generated 1920x1080 frames (gradients, shapes, text drawn in code), 3 warm-up calls, then the median of 30 timed calls, one process, on a Ryzen 9 7950X3D (numpy 2.4.6, OpenCV 5.1.0, Python 3.12, Windows). Transitions at `p = 0.5`; grades are `grade.apply` on float32; kinetic type is `render_text` + `over` for one 9-letter line.
+
+- **Transitions: 1.1–58.5 ms.** Median 10 ms. 6 of 10 fit a 60 fps budget on one frame at a time.
+- **Kinetic type: 118.5–382 ms.** `neon` and `blur_in` are the expensive modes (extra blurs).
+- **Color grades: 507.3–608.4 ms.** Rendering 1 s of 30 fps video through a look costs about 15–18 s (computed, 30 x ms). A transition on the same second costs at most 1.8 s.
+
+<table><tr>
+<td width="50%"><img src="assets/fig1.png" alt="Fig. 1 transitions"><br><sub><b>Fig. 1</b> All 10 transitions, 1.1–58.5 ms per frame.</sub></td>
+<td width="50%"><img src="assets/fig2.png" alt="Fig. 2 grades"><br><sub><b>Fig. 2</b> Three grades, about half a second each.</sub></td>
+</tr><tr>
+<td><img src="assets/fig3.png" alt="Fig. 3 kinetic type"><br><sub><b>Fig. 3</b> Seven kinetic-type modes, 118.5–382 ms.</sub></td>
+<td><img src="assets/fig4.png" alt="Fig. 4 render time"><br><sub><b>Fig. 4</b> Render time for 1 s of 30 fps video (computed).</sub></td>
+</tr></table>
+
+## 🔬 Measure your own
+
+```bash
+python analysis/bench.py                                  # writes analysis/results.json
+python assets/src/build.py && python assets/src/render.py  # redraw the figures (needs playwright)
+```
+
+## ⚙️ How it works
+
+- A transition is `fn(a, b, p) -> frame` with `p` from 0 to 1; `a` at 0, `b` at 1. Most are a few `cv2.warpAffine` / `cv2.remap` / mask blends, which is why they cost milliseconds.
+- `grade.apply` runs Resolve-style nodes in float32 over the whole frame (plus bloom, halation, grain), so its cost scales with pixels and node count. Bake a look into a `.cube` LUT with `write_cube` for the per-pixel part.
+- Kinetic type draws each letter as a premultiplied BGRA sprite, moves it, and averages 6 sub-frames for motion blur. That multiplier is the main cost.
+
+## ⚠️ Limits
+
+- One machine (16-core CPU, OpenCV uses several threads). A laptop will be slower; run `analysis/bench.py` and compare.
+- Numbers move a little between runs: the slowest transition measured 43.1, 48.5 and 58.5 ms in three runs while I built this. Read them as "tens of milliseconds", not exact.
+- Transitions were timed at `p = 0.5` only, and `glitch` / `iris` / `zoom_through` cost depends on `p` and on the content.
+- Grades and kinetic type are not real-time at 1080p on the CPU. The optional GLSL runner (`gl_transitions`) was not benchmarked here.
+- The benchmark uses synthetic frames, not camera footage.
+
+## ⭐ If this helped
+
+Star the repo so others find it, and post your `analysis/results.json` in an issue.
+
+## 📄 License
 
 MIT, see [LICENSE](LICENSE). The YuNet model and gl-transitions shaders have their own licenses (see above).

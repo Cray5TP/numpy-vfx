@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+h1{white-space:nowrap;font:800 52px/1.06 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--opus));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:36px 36px 30px;position:relative}
+.stat .big{font:700 92px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter}
+.stat .note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:14px}
+.bars{margin-top:22px;display:grid;gap:10px}
+.bar{height:14px;border-radius:4px}
+.rw{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:5px}
+.rw b{color:var(--text-primary);font-weight:500}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">pip install numpy-vfx · import npvfx</div>
+  <h1>10 video transitions.<br>Every one under <em>60 ms</em><br>per 1080p frame.</h1>
+  <p class="sub">Transitions, easing, kinetic type and color grading on plain numpy / OpenCV frames. No engine, no GPU. Measured on one CPU.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>transitions</span>
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>kinetic_type</span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>grade</span>
+    <span class="chip"><span class="dot" style="background:var(--fable)"></span>motion</span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow">1920x1080 · median of 30 calls</div>
+  <div class="big">10 ms</div>
+  <div class="lbl">median transition, per 1080p frame</div>
+  <div class="bars">
+    <div><div class="rw"><span>slowest: zoom_through</span><b>58.5 ms</b></div><div class="bar" style="background:var(--haiku);width:100%"></div></div>
+    <div><div class="rw"><span>median of the 10</span><b>10 ms</b></div><div class="bar" style="background:var(--haiku);width:17.1%"></div></div>
+    <div><div class="rw"><span>fastest: flood</span><b>1.1 ms</b></div><div class="bar" style="background:var(--haiku);width:1.9%"></div></div>
+  </div>
+  <div class="note">Reproduce: <span class="mono" style="color:var(--text-primary)">python analysis/bench.py</span></div>
+</div>
+</div></body></html>
