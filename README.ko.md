@@ -27,6 +27,12 @@
 
 <p align="center"><sub>코드로 그린 두 프레임 위에서 전환 10개를 한꺼번에 보여 줘요. <code>python examples/demo.py</code>로 다시 만들 수 있어요.</sub></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 코드로 그린 프레임 원본이에요. 오른쪽은 같은 프레임을 `npvfx.grade.apply(frame, "teal_orange")`에 통과시킨 결과로, 스플릿 톤 보정과 비네팅, 약한 필름 그레인이 들어가요. `python analysis/before_after.py`로 만들었어요.
+
 ## 🤔 왜 만들었나요
 
 영상 효과 코드는 대개 편집기나 셰이더 파이프라인 안에 갇혀 있어요. 여기 있는 건 그냥 함수예요. numpy 프레임 두 장과 진행도 `p`를 주면 프레임 한 장이 나와요. 스크립트, 노트북, 렌더 루프 어디서든 쓰고, 프레임당 비용도 표로 바로 읽을 수 있어요.

@@ -27,6 +27,12 @@
 
 <p align="center"><sub>All 10 transitions on two frames drawn in code. Regenerate with <code>python examples/demo.py</code>.</sub></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: a frame drawn in code, ungraded. Right: the same frame through `npvfx.grade.apply(frame, "teal_orange")` (split-tone grade, vignette, light grain). Made with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 Most video-effect code lives inside an editor or a shader pipeline. These are plain functions: give them two numpy frames and a progress `p`, get a frame back. They work in a script, a notebook or a render loop, and the cost per frame is small enough to read off a table.
