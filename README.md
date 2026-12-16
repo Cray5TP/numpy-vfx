@@ -27,6 +27,34 @@
 
 <p align="center"><sub>All 10 transitions on two frames drawn in code. Regenerate with <code>python examples/demo.py</code>.</sub></p>
 
+## 🙋 New here?
+
+Video editors have effects like swipes between two clips, text that flies in letter by letter, and colour grading (the "movie look"). `numpy-vfx` gives you those effects as plain Python functions, so you can run them in a script on any picture or video frame, without a video editor or a graphics card. It is for people who make videos with code, such as automated shorts, explainer clips or batch processing. The headline "under 60 ms per 1080p frame" is a speed figure: making one transition picture at Full HD size takes less than about a seventeenth of a second. Video plays at 24 to 60 pictures per second, so the lower the time, the faster you can render a whole clip.
+
+### 📖 Words used here
+
+- **numpy / OpenCV**: two free Python libraries for working with pictures as grids of numbers.
+- **Frame**: one single picture of a video. A video is many frames shown quickly.
+- **Transition**: an effect that moves from one clip or picture to the next, like a swipe or zoom.
+- **`p` (progress)**: a number from 0 to 1 that says how far the transition is. 0 shows the first picture, 1 the second.
+- **1080p / 1920x1080**: Full HD picture size, 1920 dots wide and 1080 dots high.
+- **ms (millisecond) / fps**: a thousandth of a second; frames per second.
+- **60 fps budget (16.7 ms)**: to play smoothly at 60 pictures per second, each picture must be ready in about 16.7 ms.
+- **Median / warm-up**: the middle of many measurements; warm-up calls are practice runs that are not counted.
+- **Easing**: a way of making motion start or end gently instead of moving at a constant speed.
+- **Kinetic type**: text that animates, for example letters that fade in one by one.
+- **Colour grading / look / LUT (`.cube`)**: changing the colours of a video for a mood, such as teal and orange. A LUT is a saved table that applies such a look quickly.
+- **Vignette / grain / bloom / halation**: darker corners, film-like noise, a soft glow around bright spots, and a reddish glow around highlights.
+- **BGR**: the order OpenCV stores colours in: blue, green, red (the reverse of what many people expect).
+- **uint8 / float32**: two ways to store a number for each colour: whole numbers from 0 to 255, or decimals from 0 to 1.
+- **GPU / GLSL / shader / OpenGL**: the graphics card and the small programs that run on it. Not needed here except for the optional GLSL runner.
+- **Depth map / relighting / ray marching**: a picture showing how far each point is, used to add new light and shadows to a flat image.
+- **Motion blur / sub-frame**: the smear that moving objects have; sub-frames are extra small steps inside one frame used to draw it.
+- **Face detector (YuNet) / ONNX**: a small AI model that finds faces so they can be blurred. The `.onnx` file is the model itself.
+- **ffmpeg**: a free program that reads and writes video files.
+- **Pillow / CJK**: a Python picture library; CJK means Chinese, Japanese and Korean characters.
+- **pytest**: a tool that runs the automatic checks.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -139,6 +167,8 @@ Every effect run on generated 1920x1080 frames (gradients, shapes, text drawn in
 - **Transitions: 1.1–58.5 ms.** Median 10 ms. 6 of 10 fit a 60 fps budget on one frame at a time.
 - **Kinetic type: 118.5–382 ms.** `neon` and `blur_in` are the expensive modes (extra blurs).
 - **Color grades: 507.3–608.4 ms.** Rendering 1 s of 30 fps video through a look costs about 15–18 s (computed, 30 x ms). A transition on the same second costs at most 1.8 s.
+
+**How to read the numbers.** Time per frame: lower is better. To play smoothly at 60 fps one frame must be ready in 16.7 ms, so a transition under that (6 of 10 here) could run live; the slower ones are fine for rendering a video file, just not in real time. Colour grades take about half a second per frame, which is why 1 s of 30 fps video costs 15 to 18 s: good for finished videos, too slow for live preview. The "1 s of video" row is simply 30 frames times the time per frame.
 
 <table><tr>
 <td width="50%"><img src="assets/fig1.png" alt="Fig. 1 transitions"><br><sub><b>Fig. 1</b> All 10 transitions, 1.1–58.5 ms per frame.</sub></td>
