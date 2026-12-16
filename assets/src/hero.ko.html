@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.ko.css">
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+h1{white-space:nowrap;font:800 52px/1.06 Inter,'Pretendard Variable','Noto Sans KR';letter-spacing:-.015em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--opus));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter,'Pretendard Variable','Noto Sans KR';color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:36px 36px 30px;position:relative}
+.stat .big{font:700 92px/1 'JetBrains Mono','Pretendard Variable','Noto Sans KR';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter,'Pretendard Variable','Noto Sans KR'}
+.stat .note{font:400 14px/1.5 Inter,'Pretendard Variable','Noto Sans KR';color:var(--text-secondary);margin-top:14px}
+.bars{margin-top:22px;display:grid;gap:10px}
+.bar{height:14px;border-radius:4px}
+.rw{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:var(--text-secondary);margin-bottom:5px}
+.rw b{color:var(--text-primary);font-weight:500}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono','Pretendard Variable','Noto Sans KR';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+</style><style>body{word-break:keep-all}</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">pip install numpy-vfx · import npvfx</div>
+  <h1>영상 전환 10가지,<br>1080p 프레임당 모두<br><em>60 ms</em> 이내.</h1>
+  <p class="sub">전환, 이징, 키네틱 타이포, 컬러 그레이딩을 일반 numpy / OpenCV 프레임 위에서 처리해요. 엔진도 GPU도 필요 없어요. CPU 하나로 측정했어요.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>transitions</span>
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>kinetic_type</span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>grade</span>
+    <span class="chip"><span class="dot" style="background:var(--fable)"></span>motion</span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow">1920x1080 · 30회 호출의 중앙값</div>
+  <div class="big">10 ms</div>
+  <div class="lbl">전환 효과 중앙값, 1080p 프레임당</div>
+  <div class="bars">
+    <div><div class="rw"><span>가장 느림: zoom_through</span><b>58.5 ms</b></div><div class="bar" style="background:var(--haiku);width:100%"></div></div>
+    <div><div class="rw"><span>10개의 중앙값</span><b>10 ms</b></div><div class="bar" style="background:var(--haiku);width:17.1%"></div></div>
+    <div><div class="rw"><span>가장 빠름: flood</span><b>1.1 ms</b></div><div class="bar" style="background:var(--haiku);width:1.9%"></div></div>
+  </div>
+  <div class="note">재현: <span class="mono" style="color:var(--text-primary)">python analysis/bench.py</span></div>
+</div>
+</div></body></html>

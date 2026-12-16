@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="영상 전환 10개, 전부 1080p 프레임당 60ms 미만 (실측)" width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="영상 전환 10개, 전부 1080p 프레임당 60ms 미만 (실측)" width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,7 +21,7 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#-직접-재보기">🔬 직접 재보기</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="1920x1080에서 효과 20개의 프레임당 시간, 로그 눈금" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="1920x1080에서 효과 20개의 프레임당 시간, 로그 눈금" width="100%"></p>
 
 <p align="center"><img src="assets/demo.gif" alt="코드로 그린 두 프레임 사이에서 전환 10개가 동시에 도는 모습" width="100%"></p>
 
@@ -29,7 +29,7 @@
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 코드로 그린 프레임 원본이에요. 오른쪽은 같은 프레임을 `npvfx.grade.apply(frame, "teal_orange")`에 통과시킨 결과로, 스플릿 톤 보정과 비네팅, 약한 필름 그레인이 들어가요. `python analysis/before_after.py`로 만들었어요.
 
@@ -132,11 +132,11 @@ pytest
 - **색보정: 507.3–608.4 ms.** 30fps 영상 1초를 한 룩으로 돌리면 약 15–18초(계산값, 30 x ms)예요. 같은 1초의 전환은 길어야 1.8초예요.
 
 <table><tr>
-<td width="50%"><img src="assets/fig1.png" alt="그림 1 전환"><br><sub><b>그림 1</b> 전환 10개, 프레임당 1.1–58.5 ms.</sub></td>
-<td width="50%"><img src="assets/fig2.png" alt="그림 2 색보정"><br><sub><b>그림 2</b> 색보정 3개, 각각 약 0.5초.</sub></td>
+<td width="50%"><img src="assets/fig1.ko.png" alt="그림 1 전환"><br><sub><b>그림 1</b> 전환 10개, 프레임당 1.1–58.5 ms.</sub></td>
+<td width="50%"><img src="assets/fig2.ko.png" alt="그림 2 색보정"><br><sub><b>그림 2</b> 색보정 3개, 각각 약 0.5초.</sub></td>
 </tr><tr>
-<td><img src="assets/fig3.png" alt="그림 3 키네틱 타이포"><br><sub><b>그림 3</b> 키네틱 타이포 7가지, 118.5–382 ms.</sub></td>
-<td><img src="assets/fig4.png" alt="그림 4 렌더 시간"><br><sub><b>그림 4</b> 30fps 영상 1초의 렌더 시간(계산값).</sub></td>
+<td><img src="assets/fig3.ko.png" alt="그림 3 키네틱 타이포"><br><sub><b>그림 3</b> 키네틱 타이포 7가지, 118.5–382 ms.</sub></td>
+<td><img src="assets/fig4.ko.png" alt="그림 4 렌더 시간"><br><sub><b>그림 4</b> 30fps 영상 1초의 렌더 시간(계산값).</sub></td>
 </tr></table>
 
 ## 🔬 직접 재보기
